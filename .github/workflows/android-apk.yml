@@ -23,35 +23,30 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platforms;android-36.1
-            build-tools;36.0.0
+        uses: android-actions/setup-android@v4
+        # Do not pass platforms;android-36.1 as an explicit package.
+        # AGP 9.1.1 resolves and installs the required compileSdk platform.
 
       - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
 
-      - name: Generate local debug signing key
-        run: |
-          keytool -genkeypair -v \
-            -keystore debug.keystore \
-            -storepass android \
-            -alias androiddebugkey \
-            -keypass android \
-            -dname "CN=Android Debug,O=Android,C=US" \
-            -keyalg RSA -keysize 2048 -validity 10000
+      - name: Generate debug signing key
+        run: >-
+          keytool -genkeypair -v -keystore debug.keystore
+          -storepass android -alias androiddebugkey -keypass android
+          -dname "CN=Android Debug,O=Android,C=US"
+          -keyalg RSA -keysize 2048 -validity 10000
 
       - name: Build Debug APK
         run: gradle --no-daemon :app:assembleDebug
