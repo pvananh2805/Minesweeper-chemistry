@@ -1,0 +1,6 @@
+{
+  "name": "Minesweeper",
+  "description": "Modern offline Minesweeper mobile game with smooth animations, tactical controls, custom boards, and detailed statistics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
